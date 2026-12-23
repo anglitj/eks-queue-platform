@@ -6,9 +6,9 @@ One guide per day, added together with that day's code.
 |---|---|---|---|
 | [0](day.0.plan.md) | Tools and accounts | No | Done |
 | [1](day.1.plan.md) | State bucket, GitHub sign-in, image registry, budget | No | Done |
-| [2](day.2.plan.md) | App: API, queue, migrations | No, local | Code ready |
-| 3 | App: worker, clean shutdown, container image | No, local | Next |
-| 4 | VPC and EKS | **Yes** | |
+| [2](day.2.plan.md) | App: API, queue, migrations | No, local | Done |
+| [3](day.3.plan.md) | App: worker, clean shutdown, container image | No, local | Code ready |
+| 4 | VPC and EKS | **Yes** | Next |
 | 5 | RDS and Helm chart | **Yes** | |
 | 6 | Argo CD, secrets, HTTPS on `eks-queue-platform.anglitj.com` | **Yes** | |
 | 7 | CI/CD | **Yes** | |

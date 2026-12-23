@@ -111,4 +111,4 @@ restriction, for example to your IP address.
 
 Why does `release()` give the attempt back when `reclaimStale()` doesn't?
 
-Next: Day 3, the worker, clean shutdown and the container image.
+Next: [Day 3](day.3.plan.md)

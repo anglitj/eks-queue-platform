@@ -1,0 +1,9 @@
+# Allow-list: ignore everything, then name what the build needs. A new secret file
+# therefore can't end up in the image by accident.
+*
+!package.json
+!package-lock.json
+!tsconfig.json
+!tsconfig.build.json
+!src
+!migrations

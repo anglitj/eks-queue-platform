@@ -1,5 +1,19 @@
-# Local Postgres only. There is no volume, so "docker compose down" erases the data.
+# Local use only. There is no volume, so "docker compose down" erases the data.
+#
+#   docker compose up -d --wait           Postgres only, for npm run dev and npm test
+#   docker compose --profile app up -d    everything, running from the container image
 name: eks-queue-platform
+
+# Settings shared by the three app containers. They match what Kubernetes will enforce.
+x-app: &app
+  image: eks-queue-platform:local
+  build: .
+  profiles: [app]
+  environment:
+    DATABASE_URL: postgres://app:local-only@postgres:5432/app
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
 
 services:
   postgres:
@@ -19,3 +33,22 @@ services:
       interval: 1s
       timeout: 3s
       retries: 30
+
+  migrate:
+    <<: *app
+    command: ["node", "dist/migrate.js"]
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  web:
+    <<: *app
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+  worker:
+    <<: *app
+    command: ["node", "dist/worker.js"]
+    depends_on:
+      migrate: { condition: service_completed_successfully }

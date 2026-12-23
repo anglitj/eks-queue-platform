@@ -10,6 +10,7 @@
   "scripts": {
     "migrate": "node --env-file-if-exists=.env src/migrate.ts",
     "dev": "node --env-file-if-exists=.env --watch src/server.ts",
+    "worker": "node --env-file-if-exists=.env src/worker.ts",
     "test": "node --env-file-if-exists=.env --test test/*.test.ts",
     "typecheck": "tsc --noEmit",
     "build": "tsc -p tsconfig.build.json"
