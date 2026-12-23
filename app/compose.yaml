@@ -1,0 +1,21 @@
+# Local Postgres only. There is no volume, so "docker compose down" erases the data.
+name: eks-queue-platform
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: local-only
+      POSTGRES_DB: app
+    ports:
+      # 5433 avoids a clash with another Postgres on 5432.
+      # 127.0.0.1 keeps it unreachable from the rest of your network.
+      - "127.0.0.1:5433:5432"
+    healthcheck:
+      # -h matters: on first start the image runs a temporary setup server that has
+      # no TCP port. Without -h, this check would report "ready" too early.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U app -d app"]
+      interval: 1s
+      timeout: 3s
+      retries: 30

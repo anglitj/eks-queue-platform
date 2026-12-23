@@ -1,0 +1,12 @@
+{
+  // Produces plain JavaScript in dist/ for the container image.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "allowImportingTsExtensions": false,
+    "rewriteRelativeImportExtensions": true, // "./db.ts" becomes "./db.js"
+    "rootDir": "src",
+    "outDir": "dist"
+  },
+  "include": ["src"]
+}

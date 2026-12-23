@@ -14,7 +14,7 @@ web tier.
 
 ## Status
 
-- [ ] Bootstrap: remote state, GitHub OIDC roles, image registry, budget
+- [x] Bootstrap: remote state, GitHub OIDC roles, image registry, budget
 - [ ] App: web API, worker, migrations
 - [ ] Cluster: VPC, EKS, RDS
 - [ ] GitOps: Argo CD, add-ons, HTTPS ingress
