@@ -129,4 +129,4 @@ git push
 
 Why must the stale limit (30 s) be much longer than the heartbeat interval (5 s)?
 
-Next: Day 4, the VPC and EKS. This is the first day with an hourly AWS cost.
+Next: [Day 4](day.4.plan.md), the VPC and EKS. This is the first day with an hourly AWS cost.

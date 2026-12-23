@@ -1,0 +1,129 @@
+# Image prompts
+
+Prompts for generating one picture per day of the [build plan](../plan/README.md) with Gemini.
+
+1. Paste the style prompt first.
+2. Send the other prompts **one at a time in the same chat**, so the images match.
+
+Days 5 to 8 have no plan files yet, so they appear only in the overview.
+
+If a label is misspelled or an arrow is wrong, reply in the same chat with something specific,
+such as `Keep everything the same, but correct the label "NAT gateway"`. If an image is too
+crowded, ask for one section at a time.
+
+## Style (paste first)
+
+```text
+I will ask you for a series of technical infographics about one project. Use this style for every image:
+- Landscape 16:9, high resolution, flat vector style, white background, generous spacing
+- Colours: blue = application, orange = AWS, purple = Kubernetes, green = success, red = failure or blocked, grey = developer laptop
+- Simple icons, rounded boxes, clear arrows, large readable sans-serif text
+- Use only the text I put in quotes, spelled exactly. Do not add other labels, numbers or logos.
+- Title at the top, one-line takeaway at the bottom
+Reply "ready" and wait for my first image request.
+```
+
+## Overview: the whole journey
+
+```text
+Create an image titled "EKS Queue Platform: Day 0 to Day 8".
+Show a winding left-to-right road with 9 milestones, each with an icon:
+"Day 0: Tools" (toolbox)
+"Day 1: AWS foundation" (bucket and key)
+"Day 2: API and queue" (database table)
+"Day 3: Worker and container" (gear in a box)
+"Day 4: VPC and EKS" (cluster of servers)
+"Day 5: Database and Helm" (database and ship's wheel)
+"Day 6: Argo CD and HTTPS" (sync arrows and padlock)
+"Day 7: CI/CD" (pipeline)
+"Day 8: Write-up and teardown" (document and broom)
+Give Days 0-3 a green check mark. Highlight Day 4 with a "You are here" pin. Make Days 5-8 faded.
+Put a green band under Days 0-3 labelled "No hourly AWS cost" and an orange band under Days 4-8 labelled "Hourly AWS cost".
+Takeaway: "Build it locally for free, then run it on AWS."
+```
+
+## Day 0: tools and accounts
+
+```text
+Create an image titled "Day 0: Tools and Accounts".
+Centre: a grey developer laptop with a toolbox containing 8 tools: "make", "kubectl", "helm", "argocd", "k9s", "tflint", "trivy", "kubeconform".
+Left: a download arrow into the laptop, passing through a shield labelled "Checksum verified".
+Upper right: an arrow from the laptop to an orange cloud labelled "AWS access checked".
+Lower right: an arrow from the laptop to a code repository box labelled "GitHub Actions", with two padlocks labelled "Read-only by default" and "Actions pinned to a commit SHA".
+Takeaway: "A working toolset and a safe starting point."
+```
+
+## Day 1: AWS foundation
+
+```text
+Create an image titled "Day 1: AWS Foundation" with two sections.
+
+Left section, "Built once with Terraform": a laptop with an arrow labelled "terraform apply" to an orange AWS area containing 4 boxes:
+"S3: Terraform state" (bucket)
+"IAM: GitHub sign-in" (ID badge)
+"ECR: container images" (stacked boxes)
+"Budget alert" (bell)
+
+Right section, "Sign-in without stored keys": a numbered flow between "GitHub Actions" and "AWS":
+1. "Workflow sends a signed token"
+2. "AWS checks repo and branch"
+3. "AWS returns temporary credentials"
+Below it, two paths: "Push to main" leads to "Deploy role", and "Pull request" leads to "Plan role".
+Show a crossed-out key labelled "No stored secrets".
+
+Takeaway: "These resources stay when the cluster is destroyed."
+```
+
+## Day 2: the API and the queue
+
+```text
+Create an image titled "Day 2: The Database Table Is the Queue" with three sections.
+
+Top, main flow: "User" sends an arrow labelled "POST /jobs" to a blue box "Web API", which has an arrow labelled "Add job" to a database "Postgres" containing a table "jobs" with several rows.
+
+Middle, job life cycle: "pending" to "running" to "done" (green). A loop arrow from "running" back to "pending" labelled "Retry". A red arrow from "running" to "failed" labelled "After 3 attempts".
+
+Bottom, safe claiming: a list of 3 job rows. "Worker A" locks "Job 1" with a padlock. "Worker B" skips over it and locks "Job 2". Label this "SKIP LOCKED: no two workers take the same job". Draw both workers with dashed outlines, labelled "Workers arrive on Day 3".
+
+Takeaway: "Many workers can share one queue safely."
+```
+
+## Day 3: the worker and container
+
+```text
+Create an image titled "Day 3: Worker, Clean Shutdown and Container" with three sections.
+
+Left, "Worker loop": a circular diagram with 4 steps: "Recover stale jobs", "Claim a job", "Run it", "Save result". Put a heart icon beside it labelled "Heartbeat every 5 s".
+
+Middle, "Two ways to stop", with two horizontal lanes:
+Green lane: "SIGTERM: please stop", then "Worker hands job back", then "Job is free at once"
+Red lane: "SIGKILL: forced stop", then "Heartbeat stops", then "Job recovered after 30 s"
+
+Right, "One image, three uses": a single container box "Container image" with arrows to "Web", "Worker" and "Migrations".
+
+Takeaway: "A worker can stop at any time and its job is not lost."
+```
+
+## Day 4: VPC and EKS
+
+```text
+Create an architecture diagram titled "Day 4: VPC and EKS".
+
+Main area, nested boxes:
+- An outer orange box "AWS Region: Singapore".
+- Inside it, a purple box "EKS control plane (run by AWS)", outside the VPC box.
+- Also inside the region, a large box "VPC" with a "Public subnets" strip on top and a "Private subnets" area below, both spanning two columns labelled "Zone A" and "Zone B".
+- In the public strip, in one zone only: "NAT gateway".
+- In the private area: two blue servers labelled "On-demand node", one in each zone, and one orange server labelled "Spot node: workers only" in either zone.
+
+Arrows:
+- "Your laptop" to the control plane, through two padlocks labelled "Allowed IP" and "Allowed user".
+- Control plane to and from the nodes.
+- Nodes to the NAT gateway to "Internet", outbound only. A red blocked arrow shows the internet cannot start a connection to the nodes.
+
+Small inset, "Taint and label": a pod "No toleration" is blocked from the Spot node with a red cross. A pod "Toleration + node selector" enters with a green check.
+
+Bottom strip, three steps: "make up", then "Explore", then "make down", with a coin icon labelled "About US$0.42 per hour".
+
+Takeaway: "Create the cluster, learn from it, destroy it the same day."
+```
