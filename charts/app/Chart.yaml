@@ -1,0 +1,5 @@
+apiVersion: v2
+name: app
+description: The web API, the queue worker and the database migrations
+type: application
+version: 0.1.0 # the chart itself; the app's version is image.tag

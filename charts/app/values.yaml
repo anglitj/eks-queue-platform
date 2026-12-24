@@ -1,0 +1,28 @@
+image:
+  repository: "" # required: the ECR address
+  tag: "" # required: the Git commit that built the image
+
+database:
+  # An existing Secret with the key DATABASE_URL. The chart never contains the password.
+  secretName: app-database
+  # Inside the image. Turns on verified TLS. Empty means no TLS, for local tests only.
+  caFile: /app/certs/rds-ca.pem
+
+web:
+  replicas: 2
+  resources:
+    requests: { cpu: 100m, memory: 128Mi }
+    limits: { cpu: 500m, memory: 256Mi }
+
+worker:
+  replicas: 2
+  # A job uses one full core. A worker node has two, minus what the node itself needs, so
+  # asking for 0.8 lets exactly two workers fit on it.
+  resources:
+    requests: { cpu: 800m, memory: 128Mi }
+    limits: { cpu: "1", memory: 256Mi }
+
+migrate:
+  resources:
+    requests: { cpu: 50m, memory: 128Mi }
+    limits: { cpu: 500m, memory: 256Mi }

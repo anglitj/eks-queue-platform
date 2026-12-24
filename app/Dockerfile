@@ -27,6 +27,9 @@ COPY package.json ./
 COPY --from=deps /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist
 COPY migrations ./migrations
+# Amazon's public RDS certificates for Singapore, so the app can check it reached the real
+# database. From https://truststore.pki.rds.amazonaws.com
+COPY certs ./certs
 
 # The "node" user, as a number: Kubernetes' runAsNonRoot check can't verify a name.
 USER 1000

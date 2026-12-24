@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: worker
+  labels: {{- include "app.selector" (dict "root" $ "component" "worker") | nindent 4 }}
+spec:
+  replicas: {{ .Values.worker.replicas }}
+  # Stop an old worker before starting its replacement. By default Kubernetes starts the new
+  # one first, but the worker node has no room for a third, so the update would never finish.
+  strategy:
+    rollingUpdate: { maxSurge: 0, maxUnavailable: 1 }
+  selector:
+    matchLabels: {{- include "app.selector" (dict "root" $ "component" "worker") | nindent 6 }}
+  template:
+    metadata:
+      labels: {{- include "app.selector" (dict "root" $ "component" "worker") | nindent 8 }}
+    spec:
+      {{- include "app.pod" . | nindent 6 }}
+      # Both are needed: the selector asks for a worker node, the toleration is let in.
+      nodeSelector: { workload: worker }
+      tolerations:
+        - { key: workload, operator: Equal, value: worker, effect: NoSchedule }
+      # The time between SIGTERM and SIGKILL. It needn't cover the longest job, because the
+      # worker hands its job back at once.
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: worker
+          command: ["node", "dist/worker.js"]
+          {{- include "app.container" . | nindent 10 }}
+          # No probes: nothing sends it traffic, and if it hangs, its heartbeat stops and
+          # another worker takes the job.
+          resources: {{- toYaml .Values.worker.resources | nindent 12 }}

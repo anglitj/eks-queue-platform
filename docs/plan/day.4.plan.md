@@ -139,4 +139,4 @@ git push
 If worker pods had the toleration but no node selector, where could they run, and why would
 that be a problem?
 
-Next: Day 5, the database and the Helm chart.
+Next: [Day 5](day.5.plan.md), the database and the Helm chart.

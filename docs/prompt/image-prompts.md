@@ -5,7 +5,7 @@ Prompts for generating one picture per day of the [build plan](../plan/README.md
 1. Paste the style prompt first.
 2. Send the other prompts **one at a time in the same chat**, so the images match.
 
-Days 5 to 8 have no plan files yet, so they appear only in the overview.
+Days 6 to 8 have no plan files yet, so they appear only in the overview.
 
 If a label is misspelled or an arrow is wrong, reply in the same chat with something specific,
 such as `Keep everything the same, but correct the label "NAT gateway"`. If an image is too
@@ -37,7 +37,7 @@ Show a winding left-to-right road with 9 milestones, each with an icon:
 "Day 6: Argo CD and HTTPS" (sync arrows and padlock)
 "Day 7: CI/CD" (pipeline)
 "Day 8: Write-up and teardown" (document and broom)
-Give Days 0-3 a green check mark. Highlight Day 4 with a "You are here" pin. Make Days 5-8 faded.
+Give Days 0-4 a green check mark. Highlight Day 5 with a "You are here" pin. Make Days 6-8 faded.
 Put a green band under Days 0-3 labelled "No hourly AWS cost" and an orange band under Days 4-8 labelled "Hourly AWS cost".
 Takeaway: "Build it locally for free, then run it on AWS."
 ```
@@ -126,4 +126,28 @@ Small inset, "Taint and label": a pod "No toleration" is blocked from the Spot n
 Bottom strip, three steps: "make up", then "Explore", then "make down", with a coin icon labelled "About US$0.42 per hour".
 
 Takeaway: "Create the cluster, learn from it, destroy it the same day."
+```
+
+## Day 5: the database and the Helm chart
+
+```text
+Create an image titled "Day 5: Database and Helm Chart" with three sections.
+
+Top, "From code to cluster", a left-to-right flow:
+1. A grey laptop labelled "Your laptop", with an arrow labelled "make image" to an orange box "ECR: container images".
+2. From the same laptop, an arrow labelled "make deploy" to a purple ship's wheel labelled "Helm chart".
+3. From the ship's wheel, an arrow to a purple gear "Migrate job", labelled "Runs first". From the gear, a green arrow labelled "Success" to two blue boxes, "Web" and "Worker". A red arrow labelled "Failure" leads from the gear to a box "Old version keeps running".
+
+Middle, "Inside the private subnets":
+- Two servers labelled "On-demand node", each holding one blue pod "Web".
+- One orange server labelled "Spot node", holding two blue pods "Worker" that fill it completely. A third pod "Worker" with a dashed outline waits outside, labelled "Pending: no room".
+- An orange database "RDS Postgres" with a shield labelled "Only from the nodes, port 5432".
+- Arrows from the web and worker pods to the database, with a padlock labelled "Verified TLS".
+- A red blocked arrow from "Internet" to the database.
+
+Bottom, "Nobody types the password", a left-to-right flow: "AWS creates it", then "Secrets Manager" (safe), then "Kubernetes Secret" (key), then "App pods".
+
+Small coin icon in a corner, labelled "About US$0.45 per hour".
+
+Takeaway: "One command puts the app on the cluster, next to a private database."
 ```
