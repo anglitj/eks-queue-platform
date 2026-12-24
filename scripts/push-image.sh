@@ -21,3 +21,4 @@ trivy image --severity CRITICAL --exit-code 1 "$url:$tag"
 
 aws ecr get-login-password | docker login --username AWS --password-stdin "${url%%/*}"
 docker push "$url:$tag"
+echo "To deploy it, set app.image.tag in gitops/values.yaml to $tag, then commit and push."

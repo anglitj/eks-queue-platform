@@ -1,0 +1,5 @@
+apiVersion: v2
+name: gitops
+description: Everything Argo CD installs, as one Application each
+type: application
+version: 0.1.0

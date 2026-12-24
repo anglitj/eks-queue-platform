@@ -16,6 +16,12 @@ variable "project" {
   default     = "eks-queue-platform"
 }
 
+variable "hostname" {
+  description = "Public name of the app. infra/cluster uses the same one."
+  type        = string
+  default     = "eks-queue-platform.anglitj.com"
+}
+
 variable "github_subject_prefix" {
   description = <<-EOT
     Start of the "sub" claim in this repository's GitHub OIDC tokens. Repositories

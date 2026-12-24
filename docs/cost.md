@@ -11,9 +11,11 @@ Singapore (`ap-southeast-1`) prices in US dollars, checked on 23 Dec 2026.
 | **Total on Day 4** | **about 0.42** |
 | RDS db.t4g.micro with 20 GB | 0.029 |
 | **Total from Day 5** | **about 0.45** |
+| Load balancer, with its two public addresses | about 0.035 |
+| **Total from Day 6** | **about 0.49** |
 
 Disks and the NAT gateway's public address add about a cent. Left running for a month, this
-would be roughly US$330. The load balancer comes later.
+would be roughly US$360. The HTTPS certificate is free.
 
 ## Measured
 

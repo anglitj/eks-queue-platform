@@ -1,0 +1,41 @@
+# Our own app, from charts/app in this repository.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: app
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "1" # after the add-ons are healthy
+  # Deleting this Application also deletes what it installed. "make down" relies on that to
+  # remove the load balancer before Terraform removes the network.
+  finalizers: [resources-finalizer.argocd.argoproj.io]
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/anglitj/eks-queue-platform.git
+    path: charts/app
+    targetRevision: main
+    helm:
+      valuesObject:
+        image:
+          repository: {{ required "cluster.imageRepository is required" .Values.cluster.imageRepository | quote }}
+          tag: {{ required "app.image.tag is required" .Values.app.image.tag | quote }}
+        database:
+          host: {{ required "cluster.databaseHost is required" .Values.cluster.databaseHost | quote }}
+          awsSecretArn: {{ required "cluster.databaseSecretArn is required" .Values.cluster.databaseSecretArn | quote }}
+          region: {{ .Values.cluster.region | quote }}
+        ingress:
+          hostname: {{ required "cluster.hostname is required" .Values.cluster.hostname | quote }}
+          certificateArn: {{ required "cluster.certificateArn is required" .Values.cluster.certificateArn | quote }}
+          allowedCidr: {{ required "cluster.allowedCidr is required" .Values.cluster.allowedCidr | quote }}
+  destination: { server: https://kubernetes.default.svc, namespace: app }
+  syncPolicy:
+    {{- include "gitops.syncPolicy" . | nindent 4 }}
+    syncOptions: [CreateNamespace=true]
+    managedNamespaceMetadata:
+      labels:
+        # Kubernetes refuses pods that ask for more than the strictest security level allows.
+        pod-security.kubernetes.io/enforce: restricted
+        # A new pod only counts as ready once the load balancer can reach it. Otherwise an
+        # update could stop the old pods too early.
+        elbv2.k8s.aws/pod-readiness-gate-inject: enabled

@@ -36,11 +36,12 @@ spec:
             httpGet: { path: /readyz, port: http }
             periodSeconds: 5
             timeoutSeconds: 3
-          # A pod is removed from the Service and sent SIGTERM at the same moment. Wait a
-          # little, so requests already on their way still find it running.
+          # A pod is taken off the load balancer and sent SIGTERM at the same moment. The load
+          # balancer needs a few seconds to notice, so keep serving for a while. This must stay
+          # well under the 30 seconds before Kubernetes kills the pod.
           lifecycle:
             preStop:
-              sleep: { seconds: 5 }
+              sleep: { seconds: 15 }
           resources: {{- toYaml .Values.web.resources | nindent 12 }}
 ---
 apiVersion: v1

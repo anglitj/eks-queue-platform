@@ -16,6 +16,12 @@ variable "project" {
   default     = "eks-queue-platform"
 }
 
+variable "hostname" {
+  description = "Public name of the app. infra/bootstrap makes the certificate for it."
+  type        = string
+  default     = "eks-queue-platform.anglitj.com"
+}
+
 variable "kubernetes_version" {
   description = "EKS version. Keep it in standard support: extended support costs six times more."
   type        = string
@@ -29,7 +35,7 @@ variable "admin_user_name" {
 }
 
 variable "admin_cidr" {
-  description = "The only addresses that can reach the Kubernetes API. The Makefile sets your current IP."
+  description = "The only addresses that can reach the Kubernetes API and the app. The Makefile sets your current IP."
   type        = string
 
   validation {

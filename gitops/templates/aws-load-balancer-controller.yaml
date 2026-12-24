@@ -1,0 +1,44 @@
+# Turns an Ingress into a real AWS load balancer.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: aws-load-balancer-controller
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "0" # add-ons first, then the app
+spec:
+  project: default
+  source:
+    repoURL: https://aws.github.io/eks-charts
+    chart: aws-load-balancer-controller
+    targetRevision: 3.8.0
+    helm:
+      valuesObject:
+        clusterName: {{ required "cluster.name is required" .Values.cluster.name | quote }}
+        # Pods can't reach the node's metadata service, so it can't find these two by itself.
+        region: {{ required "cluster.region is required" .Values.cluster.region | quote }}
+        vpcId: {{ required "cluster.vpcId is required" .Values.cluster.vpcId | quote }}
+        # Terraform gives this service account its AWS permissions.
+        serviceAccount: { name: aws-load-balancer-controller }
+        # Only needed for Services of type LoadBalancer. While on, no Service can be created
+        # until the controller runs.
+        enableServiceMutatorWebhook: false
+        resources:
+          requests: { cpu: 50m, memory: 128Mi }
+          limits: { memory: 256Mi }
+  destination: { server: https://kubernetes.default.svc, namespace: kube-system }
+  # The chart makes a new certificate each time it is rendered. Without this, Argo CD would
+  # replace it on every sync and never be "Synced".
+  ignoreDifferences:
+    - kind: Secret
+      name: aws-load-balancer-tls
+      jsonPointers: [/data]
+    - group: admissionregistration.k8s.io
+      kind: MutatingWebhookConfiguration
+      jqPathExpressions: ['.webhooks[].clientConfig.caBundle']
+    - group: admissionregistration.k8s.io
+      kind: ValidatingWebhookConfiguration
+      jqPathExpressions: ['.webhooks[].clientConfig.caBundle']
+  syncPolicy:
+    {{- include "gitops.syncPolicy" . | nindent 4 }}
+    syncOptions: [ServerSideApply=true, RespectIgnoreDifferences=true]

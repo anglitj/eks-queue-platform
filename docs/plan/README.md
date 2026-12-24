@@ -9,9 +9,9 @@ One guide per day, added together with that day's code.
 | [2](day.2.plan.md) | App: API, queue, migrations | No, local | Done |
 | [3](day.3.plan.md) | App: worker, clean shutdown, container image | No, local | Done |
 | [4](day.4.plan.md) | VPC and EKS | **Yes** | Done |
-| [5](day.5.plan.md) | RDS and Helm chart | **Yes** | Code ready |
-| 6 | Argo CD, secrets, HTTPS on `eks-queue-platform.anglitj.com` | **Yes** | Next |
-| 7 | CI/CD | **Yes** | |
+| [5](day.5.plan.md) | RDS and Helm chart | **Yes** | Done |
+| [6](day.6.plan.md) | Argo CD, secrets, HTTPS on `eks-queue-platform.anglitj.com` | **Yes** | Code ready |
+| 7 | CI/CD | **Yes** | Next |
 | 8 | Write-up and teardown | **Yes**, briefly | |
 
 The app comes before the cluster, so it can be debugged locally for free.

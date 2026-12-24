@@ -14,6 +14,10 @@ terraform {
       source  = "hashicorp/aws"
       version = "~> 6.75" # any 6.x from 6.75; .terraform.lock.hcl pins the exact one
     }
+    helm = {
+      source  = "hashicorp/helm"
+      version = "~> 3.3"
+    }
   }
 }
 
@@ -26,6 +30,22 @@ provider "aws" {
       Project   = var.project
       ManagedBy = "terraform"
       Stack     = "cluster" # scripts/check-leftovers.sh searches for this
+    }
+  }
+}
+
+# Signs in to the cluster with a short-lived token from the AWS CLI, like kubectl does.
+provider "helm" {
+  kubernetes = {
+    host                   = module.eks.cluster_endpoint
+    cluster_ca_certificate = base64decode(module.eks.cluster_certificate_authority_data)
+    exec = {
+      api_version = "client.authentication.k8s.io/v1"
+      command     = "aws"
+      args = [
+        "eks", "get-token", "--cluster-name", module.eks.cluster_name,
+        "--region", var.region, "--profile", var.aws_profile,
+      ]
     }
   }
 }

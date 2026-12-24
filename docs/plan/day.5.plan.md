@@ -155,4 +155,6 @@ Add both times to `docs/cost.md`, then commit and push that.
 The `migrate` Job runs before the old pods stop. What does that mean for a migration that
 renames a column?
 
-Next: Day 6, Argo CD, secrets and HTTPS.
+From Day 6, Argo CD replaces `make deploy`, so that command and its script are gone.
+
+Next: [Day 6](day.6.plan.md), Argo CD, secrets and HTTPS.

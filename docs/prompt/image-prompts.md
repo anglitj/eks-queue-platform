@@ -5,7 +5,7 @@ Prompts for generating one picture per day of the [build plan](../plan/README.md
 1. Paste the style prompt first.
 2. Send the other prompts **one at a time in the same chat**, so the images match.
 
-Days 6 to 8 have no plan files yet, so they appear only in the overview.
+Days 7 and 8 have no plan files yet, so they appear only in the overview.
 
 If a label is misspelled or an arrow is wrong, reply in the same chat with something specific,
 such as `Keep everything the same, but correct the label "NAT gateway"`. If an image is too
@@ -37,7 +37,7 @@ Show a winding left-to-right road with 9 milestones, each with an icon:
 "Day 6: Argo CD and HTTPS" (sync arrows and padlock)
 "Day 7: CI/CD" (pipeline)
 "Day 8: Write-up and teardown" (document and broom)
-Give Days 0-4 a green check mark. Highlight Day 5 with a "You are here" pin. Make Days 6-8 faded.
+Give Days 0-5 a green check mark. Highlight Day 6 with a "You are here" pin. Make Days 7-8 faded.
 Put a green band under Days 0-3 labelled "No hourly AWS cost" and an orange band under Days 4-8 labelled "Hourly AWS cost".
 Takeaway: "Build it locally for free, then run it on AWS."
 ```
@@ -150,4 +150,30 @@ Bottom, "Nobody types the password", a left-to-right flow: "AWS creates it", the
 Small coin icon in a corner, labelled "About US$0.45 per hour".
 
 Takeaway: "One command puts the app on the cluster, next to a private database."
+```
+
+## Day 6: Argo CD, secrets and HTTPS
+
+```text
+Create an image titled "Day 6: Argo CD, Secrets and HTTPS" with four sections.
+
+Top left, "Git is the source of truth", a left-to-right flow:
+1. A grey laptop labelled "Your laptop", with an arrow labelled "git push" to a code repository box "GitHub: main branch".
+2. A purple box "Argo CD" with circular sync arrows, and an arrow labelled "Reads" from it to the repository.
+3. An arrow labelled "Makes it match" from Argo CD to a purple box "Cluster". A small red arrow into the cluster labelled "Manual change" is turned back, with the label "Undone".
+
+Top right, "One Application installs the others", a tree:
+- An orange box "Terraform" with an arrow to a purple box "root".
+- From "root", arrows to two purple boxes side by side, "Load balancer controller" and "External Secrets", with a badge "First".
+- Below them, a blue box "app" with a badge "Then".
+
+Middle, "Order inside the app", four steps from left to right, joined by green arrows: "Secret store" (safe), "Database secret" (key), "Migrate job" (gear), "Web and Worker" (two blue pods). A small orange box "AWS Secrets Manager" has an arrow to "Database secret", labelled "Copied by External Secrets".
+
+Bottom, "The way in":
+- "Your IP address" has a green arrow labelled "HTTPS" to an orange box "Load balancer" with a padlock labelled "Free certificate". From there, an arrow leads to two blue pods "Web".
+- "Everyone else" has a red blocked arrow to the load balancer.
+
+Small coin icon in a corner, labelled "About US$0.49 per hour".
+
+Takeaway: "Push to Git, and the cluster follows."
 ```

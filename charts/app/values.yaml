@@ -3,10 +3,19 @@ image:
   tag: "" # required: the Git commit that built the image
 
 database:
-  # An existing Secret with the key DATABASE_URL. The chart never contains the password.
+  host: "" # required
+  awsSecretArn: "" # required: the Secrets Manager secret with the username and password
+  region: "" # required: where that secret is
+  # The Kubernetes Secret to create, with the key DATABASE_URL. The chart never contains the
+  # password: External Secrets copies it inside the cluster.
   secretName: app-database
   # Inside the image. Turns on verified TLS. Empty means no TLS, for local tests only.
   caFile: /app/certs/rds-ca.pem
+
+ingress:
+  hostname: "" # required
+  certificateArn: "" # required: the ACM certificate for that name
+  allowedCidr: "" # required: the only addresses that may connect
 
 web:
   replicas: 2

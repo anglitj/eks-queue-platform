@@ -3,7 +3,7 @@
 # Read-only. Exits with 1 if it finds any, 2 if a check fails.
 #
 # It lists every load balancer, volume and so on, not just tagged ones: resources that
-# Kubernetes creates (Day 6) don't carry Terraform's tags. In this shared account, check
+# Kubernetes creates, such as the app's load balancer, don't carry Terraform's tags. In this shared account, check
 # who owns something before deleting it.
 set -euo pipefail
 

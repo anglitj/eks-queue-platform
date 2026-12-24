@@ -1,0 +1,28 @@
+# The way in from the internet. The AWS Load Balancer Controller creates an ALB from it.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: web
+  labels: {{- include "app.selector" (dict "root" $ "component" "web") | nindent 4 }}
+  annotations:
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    # Send traffic straight to the pods, not through a port on every node.
+    alb.ingress.kubernetes.io/target-type: ip
+    # POST /jobs has no login, so only this address may connect.
+    alb.ingress.kubernetes.io/inbound-cidrs: {{ required "ingress.allowedCidr is required" .Values.ingress.allowedCidr }}
+    # HTTP only redirects to HTTPS.
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP": 80}, {"HTTPS": 443}]'
+    alb.ingress.kubernetes.io/ssl-redirect: "443"
+    alb.ingress.kubernetes.io/certificate-arn: {{ required "ingress.certificateArn is required" .Values.ingress.certificateArn }}
+    alb.ingress.kubernetes.io/ssl-policy: ELBSecurityPolicy-TLS13-1-2-2021-06 # TLS 1.2 and 1.3 only
+    alb.ingress.kubernetes.io/healthcheck-path: /readyz
+spec:
+  ingressClassName: alb
+  rules:
+    - host: {{ required "ingress.hostname is required" .Values.ingress.hostname }}
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service: { name: web, port: { name: http } }
