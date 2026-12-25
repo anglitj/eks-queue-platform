@@ -1,0 +1,30 @@
+# Weekly pull requests for new versions. Small updates share one, so there are few to read.
+# It can't see the chart versions in gitops/ and argocd.tf, or scripts/install-tools.sh:
+# update those by hand.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /app
+    schedule: { interval: weekly }
+    groups:
+      npm: { update-types: [minor, patch] }
+
+  - package-ecosystem: docker
+    directory: /app
+    schedule: { interval: weekly }
+    ignore:
+      # Stay on Node 24, the long-term support version. Move to the next one on purpose.
+      - dependency-name: node
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
+    groups:
+      actions: { patterns: ["*"] }
+
+  - package-ecosystem: terraform
+    directories: [/infra/bootstrap, /infra/cluster]
+    schedule: { interval: weekly }
+    groups:
+      terraform: { update-types: [minor, patch] }

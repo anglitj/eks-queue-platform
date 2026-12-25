@@ -1,6 +1,6 @@
 # "up" and "down" show the plan and wait for you to type "yes".
 .DEFAULT_GOAL := help
-.PHONY: help fmt check chart up down allow-ip kubeconfig argocd status image leftovers
+.PHONY: help fmt check lint chart up down allow-ip kubeconfig argocd status image leftovers
 
 # Always this profile, whatever the terminal has set.
 export AWS_PROFILE := jemora
@@ -36,6 +36,12 @@ check: ## Check formatting and validate Terraform (no AWS changes)
 	terraform -chdir=infra/bootstrap validate
 	$(CLUSTER) init -input=false -backend-config=backend.hcl
 	$(CLUSTER) validate
+
+lint: ## Look for mistakes and security problems in Terraform and the charts
+	tflint --chdir=infra/bootstrap
+	tflint --chdir=infra/cluster
+	trivy config --quiet --severity HIGH,CRITICAL --exit-code 1 --skip-dirs '**/examples' infra
+	trivy config --quiet --severity HIGH,CRITICAL --exit-code 1 $(subst --set,--helm-set,$(CHART_TEST)) charts
 
 chart: ## Check both Helm charts (no cluster needed)
 	helm lint --strict charts/app $(CHART_TEST)

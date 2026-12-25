@@ -1,0 +1,106 @@
+# Pull request: test the app and scan its image.
+# Push to main: the same, then push the image to ECR and write its tag into gitops/values.yaml.
+# Argo CD does the rest, so this workflow never touches the cluster.
+name: App CI
+
+on:
+  pull_request:
+    paths: &paths
+      - app/**
+      - scripts/push-image.sh
+      - scripts/image-tag.sh
+      - scripts/install-tools.sh
+      - .github/workflows/app-ci.yml
+  push:
+    branches: [main]
+    paths: *paths
+
+permissions: {} # nothing by default; each job asks for what it needs
+
+# A new push to a pull request replaces the old run. On main, releases wait for each other.
+concurrency:
+  group: app-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  AWS_REGION: ap-southeast-1
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: docker compose up -d --wait # the same Postgres as on a laptop
+      - run: npm test
+
+  # Pull requests only: the release job below scans the image itself.
+  scan:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # the image tag comes from the Git history
+          persist-credentials: false
+      - run: scripts/install-tools.sh && echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - run: scripts/push-image.sh --no-push
+
+  release:
+    if: github.event_name == 'push'
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write # to sign in to AWS
+    outputs:
+      tag: ${{ steps.tag.outputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: scripts/install-tools.sh && echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: ${{ vars.CI_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+          mask-aws-account-id: true
+      - run: scripts/push-image.sh
+      - id: tag
+        run: echo "tag=$(scripts/image-tag.sh)" >> "$GITHUB_OUTPUT"
+
+  # Separate, so the job that can write to the repository has no access to AWS.
+  deploy:
+    needs: release
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write # to push one commit
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main # the newest commit, not the one that started this run
+          fetch-depth: 0
+      # GitHub doesn't start workflows for commits pushed with its own token, so no loop.
+      - run: scripts/set-image-tag.sh "$TAG"
+        env:
+          TAG: ${{ needs.release.outputs.tag }}
