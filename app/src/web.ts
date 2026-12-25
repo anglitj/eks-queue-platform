@@ -76,7 +76,7 @@ export function buildWeb(pool: pg.Pool, options: { logger?: boolean } = {}): Fas
   // --- Health ---
   // Liveness: is this process working? It must not check the database, or a database
   // outage would make Kubernetes restart every web pod for no benefit.
-  app.get("/healthz", async () => ({ status: "ok" }));
+  app.get("/healthz", async () => ({ status: "ok", release: 2 }));
 
   // Readiness: can this pod serve requests now? Failing only stops traffic to it.
   app.get("/readyz", async (request, reply) => {
