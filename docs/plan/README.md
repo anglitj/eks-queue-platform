@@ -10,9 +10,9 @@ One guide per day, added together with that day's code.
 | [3](day.3.plan.md) | App: worker, clean shutdown, container image | No, local | Done |
 | [4](day.4.plan.md) | VPC and EKS | **Yes** | Done |
 | [5](day.5.plan.md) | RDS and Helm chart | **Yes** | Done |
-| [6](day.6.plan.md) | Argo CD, secrets, HTTPS on `eks-queue-platform.anglitj.com` | **Yes** | Code ready |
-| [7](day.7.plan.md) | CI/CD | **Yes** | Code ready |
-| 8 | Write-up and teardown | **Yes**, briefly | Next |
+| [6](day.6.plan.md) | Argo CD, secrets, HTTPS on `eks-queue-platform.anglitj.com` | **Yes** | Done |
+| [7](day.7.plan.md) | CI/CD | **Yes** | Done |
+| [8](day.8.plan.md) | Write-up and teardown | Only for screenshots | Ready to review |
 
 The app comes before the cluster, so it can be debugged locally for free.
 

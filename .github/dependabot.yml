@@ -8,12 +8,17 @@ updates:
     schedule: { interval: weekly }
     groups:
       npm: { update-types: [minor, patch] }
+    ignore:
+      # These types must match the Node version in the Dockerfile.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: docker
     directory: /app
     schedule: { interval: weekly }
     ignore:
-      # Stay on Node 24, the long-term support version. Move to the next one on purpose.
+      # Stay on Node 24, the long-term support version. Move to the next one on purpose,
+      # together with @types/node above.
       - dependency-name: node
         update-types: ["version-update:semver-major"]
 
