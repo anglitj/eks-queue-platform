@@ -5,8 +5,6 @@ Prompts for generating one picture per day of the [build plan](../plan/README.md
 1. Paste the style prompt first.
 2. Send the other prompts **one at a time in the same chat**, so the images match.
 
-Day 8 has no plan file yet, so it appears only in the overview.
-
 If a label is misspelled or an arrow is wrong, reply in the same chat with something specific,
 such as `Keep everything the same, but correct the label "NAT gateway"`. If an image is too
 crowded, ask for one section at a time.
@@ -37,7 +35,7 @@ Show a winding left-to-right road with 9 milestones, each with an icon:
 "Day 6: Argo CD and HTTPS" (sync arrows and padlock)
 "Day 7: CI/CD" (pipeline)
 "Day 8: Write-up and teardown" (document and broom)
-Give Days 0-6 a green check mark. Highlight Day 7 with a "You are here" pin. Make Day 8 faded.
+Give Days 0-7 a green check mark. Highlight Day 8 with a "You are here" pin.
 Put a green band under Days 0-3 labelled "No hourly AWS cost" and an orange band under Days 4-8 labelled "Hourly AWS cost".
 Takeaway: "Build it locally for free, then run it on AWS."
 ```
@@ -198,4 +196,21 @@ Middle, "Two kinds of runs", two horizontal lanes:
 Bottom, "Going back": "New version" (red), then "git revert" (curved arrow), then "Old version" (green).
 
 Takeaway: "Merge the change. The pipeline does the rest."
+```
+
+## Day 8: the write-up
+
+```text
+Create an image titled "Day 8: The Finished Platform" with two sections.
+
+Top, "Who owns what", three boxes side by side, each with an arrow down to a shared purple box "EKS cluster" on an orange base "AWS":
+- "Terraform" (orange), with the label "Builds AWS"
+- "Argo CD" (purple), with the label "Runs the cluster"
+- "GitHub Actions" (blue), with the label "Builds the image". Its arrow goes to a code repository box "Git" and not to the cluster.
+
+Bottom, "What stays after make down", two columns:
+- Green column "Stays": "State files", "Images", "Certificate", "CI roles"
+- Grey column with dashed outlines "Gone": "Cluster", "Database", "Load balancer", "Network"
+
+Takeaway: "Everything can be rebuilt from Git."
 ```

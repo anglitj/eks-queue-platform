@@ -16,10 +16,12 @@ Singapore (`ap-southeast-1`) prices in US dollars, checked on 23 Dec 2026.
 
 Disks and the NAT gateway's public address add about a cent. Left running for a month, this
 would be roughly US$360. The HTTPS certificate is free.
+Between sessions, only the images in ECR and the state files in S3 cost anything: a few cents a
+month.
 
 ## Measured
 
 | Date | `make up` | `make down` | Time running |
 |---|---|---|---|
 | 23 Dec 2026 (Day 4) | 12 min | 12 min | 28 min |
-| 24 Dec 2026 (Day 6) | ? | 14 min | ? |
+| 24 Dec 2026 (Day 6) | 12 min | 14 min | 30 min |

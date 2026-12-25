@@ -162,4 +162,4 @@ to `docs/cost.md`.
 `set-image-tag.sh` refuses a tag that isn't the newest. What could go wrong without that check, if
 two merges happen close together?
 
-Next: Day 8, the write-up and teardown.
+Next: [Day 8](day.8.plan.md), the write-up and teardown.
