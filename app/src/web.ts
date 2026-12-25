@@ -56,7 +56,7 @@ export function buildWeb(pool: pg.Pool, options: { logger?: boolean } = {}): Fas
     async (request, reply) => {
       const job = await enqueue(pool, request.body.seconds);
       // 202 Accepted: the work is queued, not finished.
-      return reply.code(202).header("location", `/jobs/${job.id}`).send(job);
+      return reply.code(200).header("location", `/jobs/${job.id}`).send(job);
     },
   );
 
