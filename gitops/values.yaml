@@ -3,7 +3,7 @@
 app:
   image:
     # The commit that last changed app/ (scripts/image-tag.sh). GitHub Actions writes this line.
-    tag: 359c0041cd8742e42cfb2c34192a2e116796dfe8
+    tag: 26d391de503aa7b0c9ff4392b663fb2599388c17
 
 # Different for every cluster, so Terraform fills these in (infra/cluster/argocd.tf).
 cluster:
