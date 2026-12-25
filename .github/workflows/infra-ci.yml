@@ -1,0 +1,75 @@
+# Checks Terraform and the Helm charts on every pull request, and shows the plan.
+# It never applies: that stays a manual step, after reading the plan.
+name: Infra CI
+
+on:
+  pull_request:
+    paths:
+      - infra/**
+      - charts/**
+      - gitops/**
+      - scripts/**
+      - Makefile
+      - .trivyignore
+      - .github/workflows/infra-ci.yml
+
+permissions: {}
+
+concurrency:
+  group: infra-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  AWS_REGION: ap-southeast-1
+  TF_IN_AUTOMATION: "true"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: 1.17.3
+          terraform_wrapper: false
+      - run: scripts/install-tools.sh && echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - run: terraform fmt -recursive -check -diff infra
+      - name: Validate Terraform
+        run: |
+          for dir in infra/bootstrap infra/cluster; do
+            terraform -chdir="$dir" init -backend=false -input=false
+            terraform -chdir="$dir" validate
+          done
+      - run: make lint
+      - run: make chart
+      - run: shellcheck scripts/*.sh
+
+  plan:
+    needs: check
+    # Not for forks, which can't sign in, or Dependabot, whose new provider code nobody has
+    # looked at yet.
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write # to sign in to AWS
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: 1.17.3
+          terraform_wrapper: false
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: ${{ vars.CI_PLAN_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+          mask-aws-account-id: true
+      - run: scripts/ci-plan.sh

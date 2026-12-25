@@ -90,6 +90,13 @@ data "aws_iam_policy_document" "ci_plan" {
     resources = ["*"] # most Describe and List actions cannot be limited further
   }
 
+  # The EKS module looks up the newest node image here. AWS publishes these; they aren't ours.
+  statement {
+    sid       = "ReadNodeImageVersions"
+    actions   = ["ssm:GetParameter"]
+    resources = ["arn:aws:ssm:${var.region}::parameter/aws/service/eks/*"]
+  }
+
   statement {
     sid       = "ListState"
     actions   = ["s3:ListBucket"]

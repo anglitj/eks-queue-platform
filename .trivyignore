@@ -1,0 +1,14 @@
+# Accepted findings, each with its reason. "make lint" fails on any other HIGH or CRITICAL one.
+
+# The Kubernetes API is public, but only one IP address can reach it (infra/cluster/eks.tf).
+AWS-0040
+
+# Nodes may connect out to anywhere: they download images and call AWS through the NAT gateway.
+AWS-0104
+
+# EKS already encrypts Kubernetes data with a key AWS owns. A key of our own would leave one
+# more KMS key waiting for deletion after every session.
+AWS-0039
+
+# The state bucket is encrypted with S3's own key. A customer key costs US$1 a month.
+AWS-0132

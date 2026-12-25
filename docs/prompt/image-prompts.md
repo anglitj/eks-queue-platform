@@ -5,7 +5,7 @@ Prompts for generating one picture per day of the [build plan](../plan/README.md
 1. Paste the style prompt first.
 2. Send the other prompts **one at a time in the same chat**, so the images match.
 
-Days 7 and 8 have no plan files yet, so they appear only in the overview.
+Day 8 has no plan file yet, so it appears only in the overview.
 
 If a label is misspelled or an arrow is wrong, reply in the same chat with something specific,
 such as `Keep everything the same, but correct the label "NAT gateway"`. If an image is too
@@ -37,7 +37,7 @@ Show a winding left-to-right road with 9 milestones, each with an icon:
 "Day 6: Argo CD and HTTPS" (sync arrows and padlock)
 "Day 7: CI/CD" (pipeline)
 "Day 8: Write-up and teardown" (document and broom)
-Give Days 0-5 a green check mark. Highlight Day 6 with a "You are here" pin. Make Days 7-8 faded.
+Give Days 0-6 a green check mark. Highlight Day 7 with a "You are here" pin. Make Day 8 faded.
 Put a green band under Days 0-3 labelled "No hourly AWS cost" and an orange band under Days 4-8 labelled "Hourly AWS cost".
 Takeaway: "Build it locally for free, then run it on AWS."
 ```
@@ -176,4 +176,26 @@ Bottom, "The way in":
 Small coin icon in a corner, labelled "About US$0.49 per hour".
 
 Takeaway: "Push to Git, and the cluster follows."
+```
+
+## Day 7: CI/CD
+
+```text
+Create an image titled "Day 7: CI/CD" with three sections.
+
+Top, "From merge to running", a left-to-right flow:
+1. A grey laptop labelled "Pull request", with an arrow labelled "Merge" to a code repository box "GitHub: main branch".
+2. An arrow to a box "GitHub Actions" containing four steps in a row: "Test", "Build", "Scan", "Push image".
+3. An arrow from "Push image" to an orange box "ECR: container images".
+4. An arrow labelled "Write new tag" from GitHub Actions back to the main branch.
+5. A purple box "Argo CD" with an arrow labelled "Reads" to the main branch and an arrow labelled "Updates" to a purple box "Cluster".
+A red blocked arrow between GitHub Actions and the cluster, labelled "No access".
+
+Middle, "Two kinds of runs", two horizontal lanes:
+- Blue lane "Pull request": "Test", "Scan image", "Show Terraform plan". It ends at a sign labelled "Nothing is pushed".
+- Green lane "Push to main": "Test", "Push image", "Deploy". It ends at a green check mark.
+
+Bottom, "Going back": "New version" (red), then "git revert" (curved arrow), then "Old version" (green).
+
+Takeaway: "Merge the change. The pipeline does the rest."
 ```

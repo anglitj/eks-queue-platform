@@ -164,4 +164,4 @@ times to `docs/cost.md`, then commit and push that.
 The migration used to be a Helm `pre-install` hook. Argo CD runs those before everything else.
 Why would the first install then have waited forever?
 
-Next: Day 7, CI/CD.
+Next: [Day 7](day.7.plan.md), CI/CD.

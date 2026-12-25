@@ -22,3 +22,4 @@ would be roughly US$360. The HTTPS certificate is free.
 | Date | `make up` | `make down` | Time running |
 |---|---|---|---|
 | 23 Dec 2026 (Day 4) | 12 min | 12 min | 28 min |
+| 24 Dec 2026 (Day 6) | ? | 14 min | ? |

@@ -11,8 +11,8 @@ One guide per day, added together with that day's code.
 | [4](day.4.plan.md) | VPC and EKS | **Yes** | Done |
 | [5](day.5.plan.md) | RDS and Helm chart | **Yes** | Done |
 | [6](day.6.plan.md) | Argo CD, secrets, HTTPS on `eks-queue-platform.anglitj.com` | **Yes** | Code ready |
-| 7 | CI/CD | **Yes** | Next |
-| 8 | Write-up and teardown | **Yes**, briefly | |
+| [7](day.7.plan.md) | CI/CD | **Yes** | Code ready |
+| 8 | Write-up and teardown | **Yes**, briefly | Next |
 
 The app comes before the cluster, so it can be debugged locally for free.
 
